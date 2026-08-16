@@ -1,0 +1,132 @@
+<style>
+  .site-map {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .page-node {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    white-space: nowrap;
+  }
+  .page-node.index-node {
+    border-color: #D71921;
+    color: #D71921;
+  }
+  .page-node.new-node {
+    color: #f0f0f0;
+    border-color: #555;
+  }
+  .arrow {
+    color: #444;
+    font-size: 16px;
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+  .option-label {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .option-desc {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .tag {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid #333;
+    border-radius: 2px;
+    color: #666;
+    margin-right: 4px;
+  }
+  .tag.highlight { border-color: #D71921; color: #D71921; }
+</style>
+
+<h2>どのページ構成にしますか？</h2>
+<p class="subtitle">既存のindex.htmlはそのまま残し、追加4ページを選ぶイメージです</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>コンテンツ重視 — 読ませるサイト</h3>
+      <div class="site-map">
+        <div class="page-node index-node">index<br><span style="font-size:8px;opacity:0.6">既存LP</span></div>
+        <div class="arrow">→</div>
+        <div class="page-node new-node">menu<br><span style="font-size:8px;opacity:0.6">ドリンク</span></div>
+        <div class="page-node new-node">story<br><span style="font-size:8px;opacity:0.6">ブランド</span></div>
+        <div class="page-node new-node">beans<br><span style="font-size:8px;opacity:0.6">豆・通販</span></div>
+        <div class="page-node new-node">journal<br><span style="font-size:8px;opacity:0.6">読み物</span></div>
+      </div>
+      <p class="option-desc">メニュー・ブランドストーリー・豆の通販・ジャーナル。情報量が多く、コーヒー好きが深く読み込めるサイト。</p>
+      <div style="margin-top:8px">
+        <span class="tag highlight">おすすめ</span>
+        <span class="tag">読者滞在時間↑</span>
+        <span class="tag">EC展開可</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>来店導線重視 — 予約・アクセスに特化</h3>
+      <div class="site-map">
+        <div class="page-node index-node">index<br><span style="font-size:8px;opacity:0.6">既存LP</span></div>
+        <div class="arrow">→</div>
+        <div class="page-node new-node">menu<br><span style="font-size:8px;opacity:0.6">ドリンク</span></div>
+        <div class="page-node new-node">story<br><span style="font-size:8px;opacity:0.6">ブランド</span></div>
+        <div class="page-node new-node">access<br><span style="font-size:8px;opacity:0.6">地図・詳細</span></div>
+        <div class="page-node new-node">reserve<br><span style="font-size:8px;opacity:0.6">予約フォーム</span></div>
+      </div>
+      <p class="option-desc">メニュー・ストーリー・詳細アクセス・予約フォーム。実店舗への誘導に最適化したシンプル構成。</p>
+      <div style="margin-top:8px">
+        <span class="tag">来店率↑</span>
+        <span class="tag">シンプル</span>
+        <span class="tag">実用的</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>コーヒー文化重視 — 技術・知識を伝えるサイト</h3>
+      <div class="site-map">
+        <div class="page-node index-node">index<br><span style="font-size:8px;opacity:0.6">既存LP</span></div>
+        <div class="arrow">→</div>
+        <div class="page-node new-node">menu<br><span style="font-size:8px;opacity:0.6">ドリンク</span></div>
+        <div class="page-node new-node">beans<br><span style="font-size:8px;opacity:0.6">豆・産地</span></div>
+        <div class="page-node new-node">brew<br><span style="font-size:8px;opacity:0.6">抽出ガイド</span></div>
+        <div class="page-node new-node">journal<br><span style="font-size:8px;opacity:0.6">読み物</span></div>
+      </div>
+      <p class="option-desc">メニュー・豆の紹介・自宅抽出ガイド・ジャーナル。コーヒーの深さを伝えるブランドメディア的な構成。</p>
+      <div style="margin-top:8px">
+        <span class="tag">ブランド構築</span>
+        <span class="tag">ファン化↑</span>
+        <span class="tag">独自性↑</span>
+      </div>
+    </div>
+  </div>
+
+</div>

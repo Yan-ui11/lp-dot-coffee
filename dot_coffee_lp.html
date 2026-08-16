@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOT COFFEE — 東京 代々木上原</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Custom Properties ─────────────────────────────────────────────── */
+    :root {
+      --dc-bg:             #0A0A0A;
+      --dc-bg-raised:      #111111;
+      --dc-surface:        #1A1A1A;
+      --dc-surface-high:   #222222;
+      --dc-border:         #2A2A2A;
+      --dc-border-vis:     #333333;
+      --dc-text:           #F0F0F0;
+      --dc-text-secondary: #888888;
+      --dc-text-dim:       #444444;
+      --dc-accent:         #D71921;
+      --dc-accent-glow:    rgba(215,25,33,0.18);
+      --dc-accent-subtle:  rgba(215,25,33,0.08);
+
+      --font-display: 'Doto', 'Space Mono', monospace;
+      --font-body:    'Space Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
+      --font-mono:    'Space Mono', monospace;
+
+      --sp-1:  4px;
+      --sp-2:  8px;
+      --sp-3:  12px;
+      --sp-4:  16px;
+      --sp-6:  24px;
+      --sp-8:  32px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+      --sp-24: 96px;
+
+      --section-px: clamp(24px, 6vw, 100px);
+      --max-w: 1200px;
+      --nav-h: 60px;
+
+      --t-fast:   150ms ease-out;
+      --t-normal: 250ms ease-out;
+      --t-slow:   500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--dc-bg);
+      color: var(--dc-text);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Nav ────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--dc-border);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--section-px);
+      transition: border-color var(--t-normal);
+    }
+    nav.scrolled { border-bottom-color: var(--dc-border-vis); }
+
+    .nav-brand {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--dc-text);
+      margin-right: auto;
+    }
+    .nav-brand span {
+      color: var(--dc-accent);
+      margin-right: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--sp-8);
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      transition: color var(--t-fast);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--dc-text);
+      border-bottom-color: var(--dc-accent);
+    }
+
+    .nav-cta {
+      margin-left: var(--sp-8);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--dc-border-vis);
+      border-radius: 2px;
+      color: var(--dc-text-secondary);
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+    .nav-cta:hover {
+      border-color: var(--dc-text);
+      color: var(--dc-text);
+    }
+
+    /* ─── Section Base ───────────────────────────────────────────────────── */
+    section {
+      position: relative;
+      border-bottom: 1px solid var(--dc-border);
+    }
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--sp-24) var(--section-px);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      margin-bottom: var(--sp-8);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dc-accent);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-body);
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--dc-text);
+    }
+
+    /* ─── Shared Utilities ───────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      background: var(--dc-text);
+      color: var(--dc-bg);
+      border: 1px solid var(--dc-text);
+      border-radius: 2px;
+      transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--dc-accent);
+      border-color: var(--dc-accent);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      background: transparent;
+      color: var(--dc-text-secondary);
+      border: 1px solid var(--dc-border-vis);
+      border-radius: 2px;
+      transition: border-color var(--t-fast), color var(--t-fast);
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      border-color: var(--dc-text-secondary);
+      color: var(--dc-text);
+    }
+
+    /* ─── Scroll Reveal ──────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--t-slow), transform var(--t-slow);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #2e2e2e 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
+      animation: dot-breathe 7s ease-in-out infinite;
+    }
+
+    @keyframes dot-breathe {
+      0%, 100% { opacity: 0.6; }
+      50%       { opacity: 1; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + var(--sp-16)) var(--section-px) var(--sp-16);
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      margin-bottom: var(--sp-6);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--dc-accent);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 18vw, 200px);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--dc-text);
+      margin-bottom: var(--sp-8);
+      will-change: clip-path;
+      animation: hero-clip-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    @keyframes hero-clip-in {
+      from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+      }
+      to {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+      }
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.6vw, 18px);
+      color: var(--dc-text-secondary);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: var(--sp-12);
+    }
+    .hero-tagline .en {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--dc-text-dim);
+      display: block;
+      margin-top: var(--sp-2);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-16);
+    }
+
+    .hero-stat-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-8);
+      padding-top: var(--sp-8);
+      border-top: 1px solid var(--dc-border);
+      width: fit-content;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--dc-text);
+      display: block;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      margin-top: 5px;
+      display: block;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--dc-border-vis);
+      flex-shrink: 0;
+    }
+
+    /* ─── Concept ────────────────────────────────────────────────────────── */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: var(--sp-8);
+      align-items: start;
+      margin-bottom: var(--sp-12);
+    }
+
+    .concept-number {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--dc-border-vis);
+      padding-top: 4px;
+    }
+
+    .concept-heading {
+      font-family: var(--font-body);
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--dc-text);
+      margin-bottom: var(--sp-6);
+    }
+
+    .concept-text {
+      color: var(--dc-text-secondary);
+      font-size: 15px;
+      line-height: 1.85;
+      max-width: 560px;
+    }
+    .concept-text + .concept-text { margin-top: var(--sp-4); }
+
+    .concept-pills {
+      display: flex;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+    }
+    .concept-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      border: 1px solid var(--dc-border-vis);
+      border-radius: 2px;
+      padding: 6px 12px;
+    }
+
+    /* ─── Blend ──────────────────────────────────────────────────────────── */
+    .blend-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: var(--sp-12);
+      gap: var(--sp-4);
+    }
+
+    .blend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--dc-border-vis);
+      border: 1px solid var(--dc-border-vis);
+    }
+
+    .blend-card {
+      background: var(--dc-bg);
+      padding: var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      transition: background var(--t-normal);
+    }
+    .blend-card:hover { background: var(--dc-bg-raised); }
+
+    .blend-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--sp-4);
+    }
+    .blend-index {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--dc-text-dim);
+    }
+    .blend-origin-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dc-accent);
+      background: var(--dc-accent-subtle);
+      border: 1px solid rgba(215,25,33,0.25);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .blend-dot-accent {
+      width: 64px;
+      height: 64px;
+      background-image: radial-gradient(circle, var(--dc-accent) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+      opacity: 0.4;
+      margin: var(--sp-4) 0;
+      transition: transform var(--t-normal), opacity var(--t-normal);
+      flex-shrink: 0;
+    }
+    .blend-card:hover .blend-dot-accent {
+      transform: scale(1.08);
+      opacity: 0.65;
+    }
+
+    .blend-name {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--dc-text);
+      line-height: 1;
+    }
+    .blend-name-ja {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--dc-text-secondary);
+      margin-top: var(--sp-1);
+      margin-bottom: var(--sp-4);
+    }
+
+    .blend-meta {
+      display: flex;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-4);
+    }
+    .blend-meta-item {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      border: 1px solid var(--dc-border);
+      padding: 3px 7px;
+      border-radius: 1px;
+    }
+
+    .blend-desc {
+      font-size: 13px;
+      color: var(--dc-text-secondary);
+      line-height: 1.75;
+      flex-grow: 1;
+      margin-bottom: var(--sp-6);
+    }
+
+    .blend-card-foot {
+      margin-top: auto;
+      padding-top: var(--sp-4);
+      border-top: 1px solid var(--dc-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .blend-price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dc-text);
+    }
+    .blend-cta {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dc-accent);
+      transition: letter-spacing var(--t-fast);
+    }
+    .blend-cta:hover { letter-spacing: 0.24em; }
+
+    /* ─── Process ────────────────────────────────────────────────────────── */
+    .process-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--sp-16);
+      align-items: start;
+      margin-top: var(--sp-8);
+    }
+
+    .process-body-text {
+      color: var(--dc-text-secondary);
+      font-size: 15px;
+      line-height: 1.85;
+      margin-top: var(--sp-6);
+      max-width: 400px;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .process-step {
+      display: flex;
+      gap: var(--sp-6);
+      padding: var(--sp-6) 0;
+      border-top: 1px solid var(--dc-border);
+      transition: border-top-color var(--t-fast);
+    }
+    .process-step:last-child { border-bottom: 1px solid var(--dc-border); }
+    .process-step:hover { border-top-color: var(--dc-accent); }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--dc-border-vis);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 72px;
+      transition: color var(--t-fast);
+    }
+    .process-step:hover .step-num { color: var(--dc-text-dim); }
+
+    .step-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      margin-bottom: var(--sp-2);
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--dc-text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ─── Visit ──────────────────────────────────────────────────────────── */
+    #visit .section-inner { position: relative; overflow: hidden; }
+
+    .visit-grid-deco {
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 340px;
+      height: 340px;
+      background-image: radial-gradient(circle, #2a2a2a 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.5;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at 80% 80%, black 30%, transparent 70%);
+      mask-image: radial-gradient(ellipse at 80% 80%, black 30%, transparent 70%);
+    }
+
+    .visit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-8);
+      margin-bottom: var(--sp-16);
+      flex-wrap: wrap;
+    }
+
+    .visit-heading {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 8vw, 96px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--dc-text);
+    }
+    .visit-heading .visit-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(13px, 2vw, 18px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--dc-text-secondary);
+      display: block;
+      margin-top: var(--sp-3);
+    }
+
+    .visit-cta-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      align-items: flex-start;
+      padding-top: var(--sp-2);
+    }
+
+    .visit-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--dc-border-vis);
+      border: 1px solid var(--dc-border-vis);
+    }
+
+    .visit-info-block {
+      background: var(--dc-bg);
+      padding: var(--sp-6) var(--sp-6);
+    }
+
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dc-text-secondary);
+      margin-bottom: var(--sp-3);
+    }
+    .info-value {
+      font-size: 14px;
+      color: var(--dc-text);
+      line-height: 1.7;
+    }
+    .info-value .note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dc-text-secondary);
+      letter-spacing: 0.06em;
+      margin-top: var(--sp-1);
+      display: block;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--dc-border);
+      padding: var(--sp-8) var(--section-px);
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dc-text);
+    }
+    .footer-tagline {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.10em;
+      color: var(--dc-text-secondary);
+    }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--dc-text-dim);
+    }
+
+    /* ─── Animations ─────────────────────────────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+
+      .hero-stat-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-4);
+      }
+      .stat-divider { display: none; }
+
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+      .concept-number { display: none; }
+
+      .blend-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-layout {
+        grid-template-columns: 1fr;
+        gap: var(--sp-8);
+      }
+
+      .visit-top {
+        flex-direction: column;
+      }
+      .visit-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blend-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sp-2);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .process-layout {
+        grid-template-columns: 1fr;
+        gap: var(--sp-8);
+      }
+      .process-body-text { max-width: 100%; }
+
+      .visit-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ─────────────────────────────────────────────────────────── -->
+  <nav>
+    <span class="nav-brand"><span>●</span> DOT COFFEE</span>
+    <ul class="nav-links">
+      <li><a href="dot_coffee_lp.html" class="nav-link active">Home</a></li>
+      <li><a href="menu.html" class="nav-link">Menu</a></li>
+      <li><a href="story.html" class="nav-link">Story</a></li>
+      <li><a href="beans.html" class="nav-link">Beans</a></li>
+      <li><a href="journal.html" class="nav-link">Journal</a></li>
+    </ul>
+    <a href="#visit" class="nav-cta">来店する</a>
+  </nav>
+
+  <main>
+
+    <!-- ─── Hero ─────────────────────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-dot-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Tokyo — Est. 2024</div>
+        <h1 class="hero-title">DOT<br>COFFEE</h1>
+        <p class="hero-tagline">
+          一点に、すべての技術を注ぐ。
+          <span class="en">Every dot. Every extraction. Precise.</span>
+        </p>
+        <div class="hero-cta-row reveal" style="transition-delay: 0ms">
+          <a href="#blend" class="btn-primary">BLEND を見る</a>
+          <a href="#visit" class="btn-ghost">来店する →</a>
+        </div>
+        <div class="hero-stat-row reveal" style="transition-delay: 80ms">
+          <div class="stat">
+            <span class="stat-num">87°</span>
+            <span class="stat-label">抽出温度</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-num">24G</span>
+            <span class="stat-label">グラム / 杯</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-num">1:15</span>
+            <span class="stat-label">抽出比率</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label">シングルオリジン</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Concept ───────────────────────────────────────────────────────── -->
+    <section id="concept">
+      <div class="section-inner">
+        <div class="section-label reveal">Concept / 理念</div>
+        <div class="concept-grid">
+          <div class="concept-number reveal" style="transition-delay: 40ms" aria-hidden="true">01</div>
+          <div>
+            <h2 class="concept-heading reveal" style="transition-delay: 60ms">
+              点から始まる、<br>コーヒーの世界。
+            </h2>
+            <p class="concept-text reveal" style="transition-delay: 100ms">
+              「ドット」とは、最小単位の始まりを意味します。私たちは、一粒のコーヒー豆が持つ可能性を最大限に引き出すため、温度・時間・重量のすべてを 1/10 単位で制御します。
+            </p>
+            <p class="concept-text reveal" style="transition-delay: 140ms">
+              余分な装飾も、過剰なフレーバーも必要ありません。ただ、正確であること。その信念が、私たちのコーヒーを定義します。
+            </p>
+          </div>
+        </div>
+        <div class="concept-pills reveal" style="transition-delay: 180ms">
+          <span class="concept-pill">精密</span>
+          <span class="concept-pill">誠実</span>
+          <span class="concept-pill">余白</span>
+          <span class="concept-pill">反復</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Blend ─────────────────────────────────────────────────────────── -->
+    <section id="blend">
+      <div class="section-inner">
+        <div class="blend-header">
+          <div>
+            <div class="section-label reveal">Blend / ブレンド</div>
+            <h2 class="section-heading reveal" style="transition-delay: 40ms">三つの原点。</h2>
+          </div>
+          <p class="reveal" style="transition-delay: 80ms; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.10em; color: var(--dc-text-secondary); max-width: 280px; line-height: 1.7;">
+            すべてのブレンドは、産地・精製・焙煎度合いまで<br>スペックを完全公開しています。
+          </p>
+        </div>
+
+        <div class="blend-grid reveal" style="transition-delay: 80ms">
+
+          <!-- Card 01: VOID -->
+          <article class="blend-card">
+            <div class="blend-card-head">
+              <span class="blend-index">01</span>
+              <span class="blend-origin-tag">Ethiopia</span>
+            </div>
+            <div class="blend-dot-accent" aria-hidden="true"></div>
+            <h3 class="blend-name">VOID</h3>
+            <p class="blend-name-ja">ヴォイド</p>
+            <div class="blend-meta">
+              <span class="blend-meta-item">イルガチェフェ</span>
+              <span class="blend-meta-item">ウォッシュド</span>
+              <span class="blend-meta-item">標高 1,900m</span>
+            </div>
+            <p class="blend-desc">
+              ジャスミンのような華やかな香り、熟したアプリコットの甘み、そして長く続く透明感のある余韻。繊細さの極点。
+            </p>
+            <div class="blend-card-foot">
+              <span class="blend-price">¥1,400</span>
+              <a href="#visit" class="blend-cta">100g →</a>
+            </div>
+          </article>
+
+          <!-- Card 02: SIGNAL -->
+          <article class="blend-card">
+            <div class="blend-card-head">
+              <span class="blend-index">02</span>
+              <span class="blend-origin-tag">Colombia</span>
+            </div>
+            <div class="blend-dot-accent" aria-hidden="true"></div>
+            <h3 class="blend-name">SIGNAL</h3>
+            <p class="blend-name-ja">シグナル</p>
+            <div class="blend-meta">
+              <span class="blend-meta-item">ウイラ</span>
+              <span class="blend-meta-item">ナチュラル</span>
+              <span class="blend-meta-item">標高 1,750m</span>
+            </div>
+            <p class="blend-desc">
+              ダークチョコレート、黒糖、ほのかなシトラスアクセント。力強い構造と深みを持ち、冷めるほど表情が豊かになる一杯。
+            </p>
+            <div class="blend-card-foot">
+              <span class="blend-price">¥1,300</span>
+              <a href="#visit" class="blend-cta">100g →</a>
+            </div>
+          </article>
+
+          <!-- Card 03: GRID -->
+          <article class="blend-card">
+            <div class="blend-card-head">
+              <span class="blend-index">03</span>
+              <span class="blend-origin-tag">Japan Blend</span>
+            </div>
+            <div class="blend-dot-accent" aria-hidden="true"></div>
+            <h3 class="blend-name">GRID</h3>
+            <p class="blend-name-ja">グリッド</p>
+            <div class="blend-meta">
+              <span class="blend-meta-item">国内焙煎</span>
+              <span class="blend-meta-item">中煎り</span>
+              <span class="blend-meta-item">特選ブレンド</span>
+            </div>
+            <p class="blend-desc">
+              毎日の一杯のために設計されたブレンド。バランスと精度、再現性。どの時間帯に飲んでも、ただ正確に美しい。
+            </p>
+            <div class="blend-card-foot">
+              <span class="blend-price">¥1,200</span>
+              <a href="#visit" class="blend-cta">100g →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Process ───────────────────────────────────────────────────────── -->
+    <section id="process">
+      <div class="section-inner">
+        <div class="section-label reveal">Process / 製法</div>
+        <div class="process-layout">
+          <div>
+            <h2 class="section-heading reveal" style="transition-delay: 40ms">
+              精度は、<br>工程にある。
+            </h2>
+            <p class="process-body-text reveal" style="transition-delay: 80ms">
+              豆を選ぶことから、カップに注ぐまで。DOT COFFEE では、4つの工程それぞれに数値基準と品質チェックを設け、毎日の再現性を担保します。スペックはすべて公開しています。
+            </p>
+          </div>
+
+          <div class="process-steps reveal" style="transition-delay: 60ms">
+            <div class="process-step">
+              <div class="step-num">01</div>
+              <div>
+                <div class="step-title">Sourcing / 産地選定</div>
+                <p class="step-desc">収穫時期に合わせて農家を直接訪問。標高・土壌・精製プロセスをすべて確認した上で、豆を選定します。</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">02</div>
+              <div>
+                <div class="step-title">Roasting / 焙煎</div>
+                <p class="step-desc">代々木上原の自社焙煎所にて小ロット焙煎。品種ごとに設計したロースティングプロファイルで、豆の個性を引き出します。</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">03</div>
+              <div>
+                <div class="step-title">Extraction / 抽出</div>
+                <p class="step-desc">87°C・24g・1:15 比率を基準に、豆の状態に合わせて毎日微調整。すべてのパラメーターは店内に掲示しています。</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">04</div>
+              <div>
+                <div class="step-title">Serve / 提供</div>
+                <p class="step-desc">焙煎から 72 時間以内のコーヒーのみ提供。鮮度は品質の一部です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Visit ─────────────────────────────────────────────────────────── -->
+    <section id="visit">
+      <div class="section-inner">
+        <div class="visit-grid-deco" aria-hidden="true"></div>
+        <div class="section-label reveal">Visit / 来店</div>
+
+        <div class="visit-top">
+          <h2 class="visit-heading reveal" style="transition-delay: 40ms">
+            DOT COFFEE
+            <span class="visit-sub">東京 代々木上原</span>
+          </h2>
+          <div class="visit-cta-block reveal" style="transition-delay: 80ms">
+            <a href="mailto:hello@dotcoffee.jp" class="btn-primary">予約・お問い合わせ</a>
+            <span style="font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; color: var(--dc-text-dim); text-transform: uppercase;">hello@dotcoffee.jp</span>
+          </div>
+        </div>
+
+        <div class="visit-info-grid reveal" style="transition-delay: 100ms">
+          <div class="visit-info-block">
+            <div class="info-label">Address</div>
+            <div class="info-value">
+              東京都渋谷区上原1丁目34-X
+              <span class="note">小田急線 代々木上原駅 東口 徒歩3分</span>
+            </div>
+          </div>
+          <div class="visit-info-block">
+            <div class="info-label">Hours</div>
+            <div class="info-value">
+              月〜金　08:00 – 18:00
+              <span class="note">土・日　09:00 – 17:00</span>
+            </div>
+          </div>
+          <div class="visit-info-block">
+            <div class="info-label">Closed</div>
+            <div class="info-value">
+              毎週水曜日
+              <span class="note">年末年始・臨時休業あり</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">DOT COFFEE</span>
+      <span class="footer-tagline">— 一点に、すべてを。</span>
+      <span class="footer-copy">© 2024 DOT COFFEE Tokyo. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- ─── Script ───────────────────────────────────────────────────────── -->
+  <script>
+    // Scroll-reveal
+    const revealObserver = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Nav active section
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionObserver = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      }),
+      { threshold: 0.45 }
+    );
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // Nav scroll state
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

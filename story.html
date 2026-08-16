@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story — DOT COFFEE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dc-bg:#0A0A0A;--dc-bg-raised:#111111;--dc-surface:#1A1A1A;--dc-border:#2A2A2A;--dc-border-vis:#333333;
+      --dc-text:#F0F0F0;--dc-text-secondary:#888888;--dc-text-dim:#444444;--dc-accent:#D71921;--dc-accent-subtle:rgba(215,25,33,0.08);
+      --font-display:'Doto','Space Mono',monospace;
+      --font-body:'Space Grotesk','Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif;
+      --font-mono:'Space Mono',monospace;
+      --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--sp-8:32px;--sp-12:48px;--sp-16:64px;--sp-24:96px;
+      --section-px:clamp(24px,6vw,100px);--max-w:1200px;--nav-h:60px;
+      --t-fast:150ms ease-out;--t-normal:250ms ease-out;--t-slow:500ms cubic-bezier(0.16,1,0.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-body);background:var(--dc-bg);color:var(--dc-text);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+
+    nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--dc-border);display:flex;align-items:center;padding:0 var(--section-px);transition:border-color var(--t-normal);}
+    nav.scrolled{border-bottom-color:var(--dc-border-vis);}
+    .nav-brand{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.20em;text-transform:uppercase;color:var(--dc-text);margin-right:auto;}
+    .nav-brand span{color:var(--dc-accent);margin-right:2px;}
+    .nav-links{display:flex;gap:var(--sp-8);list-style:none;}
+    .nav-links a{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dc-text-secondary);transition:color var(--t-fast);padding-bottom:2px;border-bottom:1px solid transparent;}
+    .nav-links a:hover,.nav-links a.active{color:var(--dc-text);border-bottom-color:var(--dc-accent);}
+    .nav-cta{margin-left:var(--sp-8);font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--dc-border-vis);border-radius:2px;color:var(--dc-text-secondary);transition:border-color var(--t-fast),color var(--t-fast);}
+    .nav-cta:hover{border-color:var(--dc-text);color:var(--dc-text);}
+
+    section{border-bottom:1px solid var(--dc-border);}
+    .section-inner{max-width:var(--max-w);margin:0 auto;padding:var(--sp-24) var(--section-px);}
+    .section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--dc-text-secondary);margin-bottom:var(--sp-8);display:flex;align-items:center;gap:var(--sp-2);}
+    .section-label::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dc-accent);flex-shrink:0;}
+
+    /* Hero */
+    #hero-story{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-bottom:1px solid var(--dc-border);}
+    .hero-dot-grid{position:absolute;inset:0;background-image:radial-gradient(circle,#2e2e2e 1px,transparent 1px);background-size:24px 24px;pointer-events:none;-webkit-mask-image:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0) 70%);mask-image:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0) 70%);}
+    .hero-inner{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:calc(var(--nav-h) + var(--sp-24)) var(--section-px) var(--sp-16);width:100%;}
+    .hero-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--dc-text-secondary);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-3);}
+    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--dc-accent);display:inline-block;}
+    .page-title{font-family:var(--font-display);font-size:clamp(72px,16vw,180px);font-weight:700;line-height:0.88;letter-spacing:-0.01em;color:var(--dc-text);animation:hero-clip-in 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;will-change:clip-path;}
+    @keyframes hero-clip-in{from{clip-path:inset(0 100% 0 0);opacity:0;}to{clip-path:inset(0 0% 0 0);opacity:1;}}
+
+    /* Mission */
+    .mission-layout{display:grid;grid-template-columns:80px 1fr;gap:var(--sp-8);align-items:start;}
+    .mission-num{font-family:var(--font-display);font-size:64px;font-weight:700;color:var(--dc-border-vis);line-height:1;}
+    .mission-quote{font-family:var(--font-body);font-size:clamp(22px,3.5vw,40px);font-weight:700;line-height:1.3;letter-spacing:-0.02em;color:var(--dc-text);margin-bottom:var(--sp-8);}
+    .mission-body{font-size:15px;color:var(--dc-text-secondary);line-height:1.9;max-width:560px;}
+    .mission-body+.mission-body{margin-top:var(--sp-4);}
+
+    /* People & Place */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--dc-border-vis);border:1px solid var(--dc-border-vis);}
+    .col-block{background:var(--dc-bg);padding:var(--sp-8);}
+    .col-label{font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dc-accent);margin-bottom:var(--sp-6);}
+    .col-heading{font-family:var(--font-body);font-size:clamp(22px,2.8vw,32px);font-weight:700;letter-spacing:-0.02em;color:var(--dc-text);margin-bottom:var(--sp-4);}
+    .col-body{font-size:14px;color:var(--dc-text-secondary);line-height:1.85;}
+    .col-meta{margin-top:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-2);}
+    .col-meta-item{font-family:var(--font-mono);font-size:10px;letter-spacing:0.10em;text-transform:uppercase;color:var(--dc-text-dim);display:flex;gap:var(--sp-3);}
+    .col-meta-item span:first-child{color:var(--dc-text-secondary);}
+
+    /* Dot deco */
+    .dot-deco{width:80px;height:80px;background-image:radial-gradient(circle,var(--dc-accent) 1.5px,transparent 1.5px);background-size:12px 12px;opacity:0.35;margin-bottom:var(--sp-6);}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity var(--t-slow),transform var(--t-slow);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    footer{border-top:1px solid var(--dc-border);padding:var(--sp-8) var(--section-px);}
+    .footer-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;}
+    .footer-brand{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--dc-text);}
+    .footer-tagline{font-family:var(--font-mono);font-size:10px;letter-spacing:0.10em;color:var(--dc-text-secondary);}
+    .footer-copy{font-family:var(--font-mono);font-size:9px;letter-spacing:0.06em;color:var(--dc-text-dim);}
+
+    @media(max-width:767px){
+      .nav-links{display:none;}.nav-cta{display:none;}
+      .mission-layout{grid-template-columns:1fr;}.mission-num{display:none;}
+      .two-col{grid-template-columns:1fr;}
+      .footer-inner{flex-direction:column;align-items:flex-start;gap:var(--sp-2);}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-brand"><span>●</span> DOT COFFEE</span>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="menu.html" class="nav-link">Menu</a></li>
+      <li><a href="story.html" class="nav-link active">Story</a></li>
+      <li><a href="beans.html" class="nav-link">Beans</a></li>
+      <li><a href="journal.html" class="nav-link">Journal</a></li>
+    </ul>
+    <a href="index.html#visit" class="nav-cta">来店する</a>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section id="hero-story">
+      <div class="hero-dot-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Our Story — 2024</div>
+        <h1 class="page-title">STORY</h1>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section>
+      <div class="section-inner">
+        <div class="section-label reveal">Mission / 理念</div>
+        <div class="mission-layout">
+          <div class="mission-num reveal" aria-hidden="true">01</div>
+          <div>
+            <h2 class="mission-quote reveal" style="transition-delay:40ms">
+              コーヒーは、<br>工学だと思っている。
+            </h2>
+            <p class="mission-body reveal" style="transition-delay:80ms">
+              DOT COFFEEは、「再現性」という言葉から始まりました。おいしいコーヒーを毎日同じように提供するために、温度・時間・重量のすべてを数値で管理します。感覚ではなく、データで。
+            </p>
+            <p class="mission-body reveal" style="transition-delay:120ms">
+              それは冷たいことではありません。精度の高さが、豆本来の個性をもっとも正直に引き出す、と私たちは信じています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- People & Place -->
+    <section>
+      <div class="section-inner">
+        <div class="section-label reveal">People &amp; Place</div>
+        <div class="two-col reveal" style="transition-delay:40ms">
+          <div class="col-block">
+            <div class="dot-deco" aria-hidden="true"></div>
+            <div class="col-label">People / 人</div>
+            <h3 class="col-heading">焙煎士 · 田中 誠</h3>
+            <p class="col-body">
+              精密機器メーカーで10年間、品質管理エンジニアとして働いたのち、コーヒーの世界へ。「許容誤差ゼロの設計思想」をそのままロースタリーに持ち込んだ。エチオピア・コロンビア・グアテマラを毎年現地視察。
+            </p>
+            <div class="col-meta">
+              <div class="col-meta-item"><span>役職</span><span>Head Roaster</span></div>
+              <div class="col-meta-item"><span>経歴</span><span>精密機器 QC → Coffee 2018</span></div>
+              <div class="col-meta-item"><span>担当</span><span>産地選定 / 焙煎 / 抽出設計</span></div>
+            </div>
+          </div>
+          <div class="col-block">
+            <div class="dot-deco" aria-hidden="true"></div>
+            <div class="col-label">Place / 場所</div>
+            <h3 class="col-heading">代々木上原 焙煎所</h3>
+            <p class="col-body">
+              住宅街の一角にある元工場の一室。コンクリートの壁と鉄骨の天井が、私たちの美学とそのまま重なった。焙煎機は Probat の小型モデル。5kg ドラムで週3回、小ロット焙煎を繰り返す。
+            </p>
+            <div class="col-meta">
+              <div class="col-meta-item"><span>所在地</span><span>渋谷区上原1丁目</span></div>
+              <div class="col-meta-item"><span>焙煎機</span><span>Probat P5 / 5kg Drum</span></div>
+              <div class="col-meta-item"><span>焙煎頻度</span><span>週3回 / 小ロット</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">DOT COFFEE</span>
+      <span class="footer-tagline">— 一点に、すべてを。</span>
+      <span class="footer-copy">© 2024 DOT COFFEE Tokyo. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),
+      {threshold:0.08,rootMargin:'0px 0px -32px 0px'}
+    );
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const nav=document.querySelector('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+  </script>
+
+</body>
+</html>
